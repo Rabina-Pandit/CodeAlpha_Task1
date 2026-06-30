@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISUALS — Image Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LAYER 1 — HTML STRUCTURE (skeleton) -->
+
+  <header>
+    <div class="logo">VISUALS<span>.</span></div>
+    <div class="header-meta">Image Gallery &mdash; 2026</div>
+  </header>
+
+  <nav class="filter-bar" aria-label="Category filters">
+    <span class="filter-label">Filter:</span>
+    <button type="button" class="filter-btn active" data-filter="all">All</button>
+    <button type="button" class="filter-btn" data-filter="nature">Nature</button>
+    <button type="button" class="filter-btn" data-filter="architecture">Architecture</button>
+    <button type="button" class="filter-btn" data-filter="abstract">Abstract</button>
+    <button type="button" class="filter-btn" data-filter="urban">Urban</button>
+    <button type="button" class="filter-btn" data-filter="ocean">Ocean</button>
+  </nav>
+
+  <main class="gallery-wrap">
+    <p class="gallery-count">Showing <span id="visibleCount">24</span> images</p>
+    <div class="gallery" id="gallery" role="list"></div>
+  </main>
+
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image lightbox"
+    aria-hidden="true"
+  >
+    <div class="lb-inner">
+      <button type="button" class="lb-close" id="lbClose" title="Close (Esc)" aria-label="Close lightbox">&#10005;</button>
+
+      <div class="lb-img-wrap">
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" title="Previous" aria-label="Previous image">&#8592;</button>
+        <img id="lbImg" src="" alt="">
+        <button type="button" class="lb-nav lb-next" id="lbNext" title="Next" aria-label="Next image">&#8594;</button>
+      </div>
+
+      <div class="lb-meta">
+        <div class="lb-tag" id="lbTag"></div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-counter" id="lbCounter"></div>
+      </div>
+
+      <div class="lb-filters" aria-label="Image filter presets">
+        <button type="button" class="lb-filter-btn active" data-lbfilter="none">Original</button>
+        <button type="button" class="lb-filter-btn" data-lbfilter="f-bw">B&amp;W</button>
+        <button type="button" class="lb-filter-btn" data-lbfilter="f-warm">Warm</button>
+        <button type="button" class="lb-filter-btn" data-lbfilter="f-cool">Cool</button>
+        <button type="button" class="lb-filter-btn" data-lbfilter="f-vivid">Vivid</button>
+        <button type="button" class="lb-filter-btn" data-lbfilter="f-fade">Fade</button>
+      </div>
+
+      <div class="lb-thumbs" id="lbThumbs" aria-label="Thumbnail navigation"></div>
+    </div>
+  </div>
+
+  <p class="kb-hint" aria-hidden="true">
+    <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate &nbsp;&middot;&nbsp; <kbd>Esc</kbd> close
+  </p>
+
+  <script src="script.js"></script>
+</body>
+</html>

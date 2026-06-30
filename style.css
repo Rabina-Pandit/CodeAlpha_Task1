@@ -1,0 +1,569 @@
+/* ═══════════════════════════════════════════════════════════════
+   LAYER 2 — CSS STYLING
+   Theme variables · masonry columns · hover/transitions · responsive
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111;
+  --border: #1e1e1e;
+  --accent: #e8ff47;
+  --accent2: #ff4757;
+  --text: #f0f0f0;
+  --muted: #555;
+  --card-radius: 4px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(16px);
+}
+
+.logo {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.logo span {
+  color: var(--text);
+}
+
+.header-meta {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 7px 18px;
+  border-radius: 2px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+  font-weight: 400;
+}
+
+/* ── Masonry gallery grid ── */
+.gallery-wrap {
+  padding: 40px 48px 80px;
+}
+
+.gallery-count {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.gallery-count span {
+  color: var(--accent);
+}
+
+.gallery {
+  columns: 4 260px;
+  column-gap: 12px;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  cursor: pointer;
+  display: block;
+  background: var(--surface);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.gallery-item.hidden {
+  display: none;
+}
+
+.gallery-item.error {
+  background: var(--border);
+  opacity: 0.6;
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  filter: saturate(0.85) brightness(0.92);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+  filter: saturate(1.1) brightness(1);
+}
+
+.item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+}
+
+.gallery-item:hover .item-overlay {
+  opacity: 1;
+}
+
+.item-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  line-height: 1;
+}
+
+.item-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.item-expand {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item:hover .item-expand {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item-expand svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-item.visible {
+  animation: fadeIn 0.35s ease forwards;
+}
+
+/* ── Lightbox overlay ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lb-inner {
+  position: relative;
+  max-width: min(90vw, 1000px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lbIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lbIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lb-img-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+}
+
+.lb-img-wrap img {
+  display: block;
+  max-width: min(88vw, 960px);
+  max-height: 75vh;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+/* CSS filter presets (lightbox) */
+.lb-img-wrap img.f-bw {
+  filter: grayscale(1);
+}
+
+.lb-img-wrap img.f-warm {
+  filter: sepia(0.6) saturate(1.4);
+}
+
+.lb-img-wrap img.f-cool {
+  filter: hue-rotate(190deg) saturate(0.9);
+}
+
+.lb-img-wrap img.f-vivid {
+  filter: saturate(2) contrast(1.1);
+}
+
+.lb-img-wrap img.f-fade {
+  filter: brightness(1.15) saturate(0.5) contrast(0.85);
+}
+
+.lb-meta {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.lb-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lb-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.lb-counter {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.lb-filters {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.lb-filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.lb-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lb-filter-btn.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.lb-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.lb-prev {
+  left: -68px;
+}
+
+.lb-next {
+  right: -68px;
+}
+
+.lb-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.lb-close:hover {
+  background: var(--accent2);
+  border-color: var(--accent2);
+}
+
+.lb-thumbs {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  max-width: min(88vw, 800px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding-bottom: 4px;
+}
+
+.lb-thumbs::-webkit-scrollbar {
+  height: 3px;
+}
+
+.lb-thumbs::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.lb-thumb {
+  width: 52px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid transparent;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.lb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-thumb.active {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+/* ── Keyboard hint ── */
+.kb-hint {
+  position: fixed;
+  bottom: 24px;
+  right: 32px;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.25s ease;
+}
+
+.kb-hint.hidden {
+  opacity: 0;
+}
+
+.kb-hint kbd {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-family: inherit;
+  color: var(--text);
+}
+
+/* ── Responsive breakpoints ── */
+@media (max-width: 900px) {
+  header,
+  .filter-bar,
+  .gallery-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .lb-prev {
+    left: -48px;
+  }
+
+  .lb-next {
+    right: -48px;
+  }
+
+  .lb-nav {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  header,
+  .filter-bar,
+  .gallery-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .gallery {
+    columns: 2 140px;
+  }
+
+  .lb-prev {
+    left: 8px;
+    z-index: 10;
+  }
+
+  .lb-next {
+    right: 8px;
+    z-index: 10;
+  }
+
+  .lb-img-wrap img {
+    max-height: 60vh;
+  }
+
+  .kb-hint {
+    display: none;
+  }
+}
